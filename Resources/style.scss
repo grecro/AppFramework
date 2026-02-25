@@ -1,0 +1,116 @@
+$text: #333;
+$textbackground : #f5f5f5; // palette(base)
+$gray : #e0e0e0;
+$gray_d1 : #d0d0d0;
+$gray_d2 : #c0c0c0;
+$outline: #999;
+
+QToolTip {
+	background-color: $gray;
+	border: 0;
+	padding: 5px;
+	opacity: 200;
+}
+
+Toolbar {
+	QToolButton {
+		background: $gray;
+		border: 0;
+		border-radius: 13px;
+		width: 25px;
+		height: 25px;
+		margin: 0;
+		padding: 0;
+
+		&::menu-indicator {
+			width: 0;
+			height: 0;
+		}
+
+		&:hover {
+			background: $gray_d1;
+		}
+
+		&:pressed,
+		&:checked {
+			background: $gray_d2;
+			padding-bottom: 0;
+		}
+	}
+
+	QToolButton#left {
+		padding-left: 3px;
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	QToolButton#right {
+		padding-right: 3px;
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+	}
+
+	QToolButton#middle {
+		border-radius: 0;
+	}
+}
+
+
+QScrollBar {
+	border: 0;
+	padding: 3px;
+
+	&:vertical {
+		width: 12px;
+	}
+
+	&:horizontal {
+		height: 12px;
+	}
+
+	&::handle {
+		background-color: $outline;
+		border-radius: 3px;
+
+		&:vertical {
+			min-height: 30px;
+		}
+
+		&:horizontal {
+			min-width: 30px;
+		}
+	}
+
+	&::add-line,
+	&::sub-line {
+		width: 0;
+		height: 0;
+	}
+}
+
+QSplitter {
+	&::handle {
+		background: transparent;
+
+		&:horizontal {
+			width: 5px;
+		}
+
+		&:vertical {
+			height: 5px;
+		}
+	}
+}
+
+#splitterLog::handle {
+	border-top: 1px solid $outline;
+	background: $textbackground;
+}
+
+PaneLog {
+	border: 0;
+
+	QScrollBar {
+		background: $textbackground;
+	}
+}

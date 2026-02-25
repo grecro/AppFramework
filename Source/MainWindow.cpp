@@ -260,11 +260,11 @@ void MainWindow::menuFileRevert()
 {
 	if (currentFilepath.isEmpty())
 	{
-	    return;
+		return;
 	}
 
 	if (QMessageBox::question(this, "Revert Project", "Are you sure you wish to revert to the saved file?\nThis will destroy any unsaved changes.") == QMessageBox::Yes)
 	{
-	    // load currentFilepath;
+		// load currentFilepath;
 	}
 }
