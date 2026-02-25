@@ -1,50 +1,83 @@
 # AppFramework
 
-A modern starter framework for building desktop Qt applications with CMake and vcpkg.
+AppFramework is a practical starter repo for building a Qt desktop app in modern C++ with CMake.
 
-This repository is designed as a practical foundation for real apps, not just a toy sample:
-- Qt 6 UI application structure with resources and styling
-- vcpkg-managed third-party dependencies (including Qt itself)
-- `spdlog`-based logging integration
-- `doctest`-based unit tests built into a dedicated test target
+The goal is simple: you should be able to clone this, build it, and immediately have a solid base for a real application.
 
-## Tech Stack
+## What You Get
 
-- CMake
-- `Qt6`
-- `vcpkg` for dependency management
-- `spdlog` for logging
-- `doctest` for testing
+- Qt 6 app structure with widgets, resources, and stylesheet support
+- vcpkg-managed third-party dependencies, including Qt itself
+- `spdlog` wired into Qt message handling for consistent logging
+- `doctest` support through a dedicated test target
 
-## Dependency Management (vcpkg)
+## Dependency Setup (vcpkg)
 
-All third-party libraries are managed through vcpkg, including Qt.
+This project uses vcpkg as the single source of truth for third-party libraries.
 
 - Manifest: `External/vcpkg.json`
-- Bootstrap + install logic: `External/build.cmake`
-- Custom triplets: `External/overlay_triplets/*`
+- Bootstrapping and install flow: `External/build.cmake`
+- Overlay triplets: `External/overlay_triplets/*`
 
-On first configure, CMake will:
-1. Clone `vcpkg` into `External/vcpkg` (if missing)
+On first CMake configure, the project will:
+1. Clone vcpkg into `External/vcpkg` if it is missing
 2. Bootstrap vcpkg
-3. Install declared dependencies for the detected OS/architecture triplet
-4. Load the vcpkg CMake toolchain
-
-This keeps setup reproducible and local to the repo.
+3. Install dependencies for the detected platform triplet
+4. Load the vcpkg toolchain for the rest of the build
 
 ## Logging (`spdlog`)
 
-Logging is routed through `spdlog`, and Qt message output is bridged into the logger from `Source/main.cpp`.
+Logging goes through `spdlog`, with Qt message output bridged into a log widget.
 
-- Qt message handler forwards messages to `spdlog`
-- Error/critical output is captured in both app and test flows
-- A custom Qt-aware sink (`Include/NotifySink.h`) is available for UI notifications on higher-severity logs
+- Qt debug/info/warn/critical messages are forwarded to `spdlog`
+- File/function context from Qt log messages is included when available
+- `Include/NotifySink.h` provides a Qt-aware sink for emitting UI notifications on higher-severity log events (show the log on warning, etc)
 
 ## Testing (`doctest`)
 
-Tests are written with `doctest` and built via a separate executable target:
+Tests are built as a separate executable target:
 
 - App target: `AppFramework`
 - Test target: `Test` (compiled with `TEST_BUILD=1`)
 
-`doctest` test cases are colocated with source files (for example in `Source/Benchmark.cpp`, `Source/NumberComboBox.cpp`, and `Source/Resource.cpp`).
+You can find doctest coverage directly alongside source files (for example in `Source/Benchmark.cpp`, `Source/NumberComboBox.cpp`, and `Source/Resource.cpp`).
+
+## Build and Run
+
+This repo is set up so both VS Code and Qt Creator can use the same CMake workflow.
+
+### VS Code
+
+- `.vscode/tasks.json` includes ready-to-use tasks for building, testing, and static analysis
+- `.vscode/extensions.json` recommends C/C++ + clangd + LLDB extensions for a smoother setup
+- `.clangd` is configured to use `build/release/compile_commands.json`, so IntelliSense/diagnostics improve after the first release configure
+
+### Qt Creator
+
+- Open the project by selecting `CMakeLists.txt` (or opening the repo folder)
+- Use your preferred kit and build directories like `build/release`, `build/debug`, or `build/test`
+- Qt Creator runs the same CMake configuration flow, including vcpkg bootstrapping/dependency install on first configure
+- User-specific Qt Creator project data is intentionally local and ignored via `.gitignore` (`.qtcreator/` and `*.user`)
+
+### CMake
+
+#### Build
+
+```bash
+cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release -j
+```
+
+#### Run
+
+- macOS: `./build/release/AppFramework.app/Contents/MacOS/AppFramework`
+- Linux: `./build/release/AppFramework`
+- Windows: `build/release/AppFramework.exe`
+
+#### Run Tests
+
+```bash
+cmake -S . -B build/test
+cmake --build build/test --target Test -j
+./build/test/Test
+```

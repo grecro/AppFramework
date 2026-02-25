@@ -2,9 +2,9 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(AppFramework
-	VERSION 1.0
-	LANGUAGES C CXX
-	DESCRIPTION  "AppFramework"
+    VERSION 1.0
+    LANGUAGES C CXX
+    DESCRIPTION  "AppFramework"
 )
 
 set(CMAKE_AUTOUIC ON)
@@ -28,21 +28,21 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/External/build.cmake")
 
 find_package(Qt6 CONFIG REQUIRED COMPONENTS Widgets Network Xml Svg SvgWidgets)
 list(APPEND ${PROJECT_NAME}_LINK_LIBRARIES
-	Qt6::Widgets
-	Qt6::Network
-	Qt6::Xml
-	Qt6::Svg
-	Qt6::SvgWidgets
+    Qt6::Widgets
+    Qt6::Network
+    Qt6::Xml
+    Qt6::Svg
+    Qt6::SvgWidgets
 )
 
 find_package(spdlog CONFIG REQUIRED)
 list(APPEND ${PROJECT_NAME}_LINK_LIBRARIES
-	spdlog::spdlog
+    spdlog::spdlog
 )
 
 find_package(doctest CONFIG REQUIRED)
 list(APPEND ${PROJECT_NAME}_LINK_LIBRARIES
-	doctest::doctest
+    doctest::doctest
 )
 
 # sass compiler
@@ -53,37 +53,33 @@ find_program(SASS_EXECUTABLE sass REQUIRED)
 
 # headers
 set(${PROJECT_NAME}_INCLUDE_DIRS
-	"${CMAKE_CURRENT_SOURCE_DIR}/Include/"
-	"${CMAKE_CURRENT_SOURCE_DIR}/Source/"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Include/"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Source/"
 )
 file(GLOB ${PROJECT_NAME}_HEADERS
-	"${CMAKE_CURRENT_SOURCE_DIR}/Include/*.h"
-	"${CMAKE_CURRENT_SOURCE_DIR}/Include/*.inl"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Include/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Include/*.inl"
 )
 
 # source
 file(GLOB ${PROJECT_NAME}_SOURCES
-	"${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
 )
 
 # forms
 file(GLOB ${PROJECT_NAME}_UI_FILES
-	"${CMAKE_CURRENT_SOURCE_DIR}/Source/*.ui"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.ui"
 )
 
 # resources
 file(GLOB ${PROJECT_NAME}_RESOURCES
-	"${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.qrc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Resources/*.qrc"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Icons/*.svg"
 )
 
 # stylesheet
 set(${PROJECT_NAME}_STYLE
-	"${CMAKE_CURRENT_SOURCE_DIR}/Resources/style.scss"
-)
-
-# spelling dictionaries
-file(GLOB ${PROJECT_NAME}_DICTIONARY
-	"${CMAKE_CURRENT_SOURCE_DIR}/Dictionaries/*"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Resources/style.scss"
 )
 
 
@@ -92,10 +88,10 @@ file(GLOB ${PROJECT_NAME}_DICTIONARY
 # compile scss file to css
 string(REPLACE ".scss" ".css" STYLE_CSS ${${PROJECT_NAME}_STYLE})
 add_custom_command(OUTPUT ${STYLE_CSS}
-	COMMAND ${SASS_EXECUTABLE} ${${PROJECT_NAME}_STYLE} ${STYLE_CSS}
-	WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-	DEPENDS ${${PROJECT_NAME}_STYLE}
-	COMMENT "Compiling SCSS to CSS"
+    COMMAND ${SASS_EXECUTABLE} ${${PROJECT_NAME}_STYLE} ${STYLE_CSS}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    DEPENDS ${${PROJECT_NAME}_STYLE}
+    COMMENT "Compiling SCSS to CSS"
 )
 add_custom_target(compile_scss ALL DEPENDS ${STYLE_CSS})
 
@@ -109,10 +105,10 @@ function(setup_executable target is_test)
         ${${PROJECT_NAME}_RESOURCES}
         ${${PROJECT_NAME}_STYLE}
     )
-	if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-		set_target_properties(${target} PROPERTIES OUTPUT_NAME "${PROJECT_NAME}_Debug")
-	endif()
-	add_dependencies(${target} compile_scss)
+    if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+        set_target_properties(${target} PROPERTIES OUTPUT_NAME "${PROJECT_NAME}_Debug")
+    endif()
+    add_dependencies(${target} compile_scss)
     target_precompile_headers(${target} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Include/Stable.h")
     target_include_directories(${target} PRIVATE ${${PROJECT_NAME}_INCLUDE_DIRS})
     target_link_libraries(${target} PRIVATE ${${PROJECT_NAME}_LINK_LIBRARIES})
@@ -137,3 +133,11 @@ endfunction()
 
 setup_executable(${PROJECT_NAME} FALSE)
 setup_executable(Test TRUE)
+
+
+################################################################################
+
+source_group("Headers" FILES ${${PROJECT_NAME}_HEADERS})
+source_group("Source" FILES ${${PROJECT_NAME}_SOURCES})
+source_group("Forms" FILES ${${PROJECT_NAME}_UI_FILES})
+source_group("Resources" FILES ${${PROJECT_NAME}_RESOURCES} ${${PROJECT_NAME}_STYLE})

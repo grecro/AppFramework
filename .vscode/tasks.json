@@ -115,7 +115,6 @@
 				"--check-level=exhaustive",
 				"--suppress=missingIncludeSystem",
 				"--suppress=missingInclude",
-				"--suppress=useStlAlgorithm",
 				"--suppress=checkersReport",
 				"Include/",
 				"Source/"
