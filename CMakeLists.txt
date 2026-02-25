@@ -1,5 +1,5 @@
 ################################################################################
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.20)
 
 project(AppFramework
 	VERSION 1.0
@@ -11,7 +11,7 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_OSX_DEPLOYMENT_TARGET 14.0)
@@ -55,7 +55,6 @@ find_program(SASS_EXECUTABLE sass REQUIRED)
 set(${PROJECT_NAME}_INCLUDE_DIRS
 	"${CMAKE_CURRENT_SOURCE_DIR}/Include/"
 	"${CMAKE_CURRENT_SOURCE_DIR}/Source/"
-	"${CMAKE_CURRENT_SOURCE_DIR}/External/diff_match_patch/"
 )
 file(GLOB ${PROJECT_NAME}_HEADERS
 	"${CMAKE_CURRENT_SOURCE_DIR}/Include/*.h"
