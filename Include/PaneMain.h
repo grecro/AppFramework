@@ -1,7 +1,8 @@
 ////////////////////////////////////////////////////////////////////////////////
 #pragma once
 #include "Stable.h"
-#include "Toolbar.h"
+
+class Toolbar;
 
 ////////////////////////////////////////////////////////////////////////////////
 class PaneMain : public QWidget
@@ -13,7 +14,7 @@ public:
 	PaneMain();
 
 private:
-	void setupToolbar();
+	void     setupToolbar();
 
 	Toolbar* toolbar = nullptr;
 };
