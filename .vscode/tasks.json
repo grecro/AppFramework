@@ -59,13 +59,13 @@
 			"label": "Run Release",
 			"type": "shell",
 			"windows": {
-				"command": "${workspaceFolder}/build/release/AppFramework.exe"
+				"command": "${workspaceFolder}/build/release/QtAppStarter.exe"
 			},
 			"linux": {
-				"command": "${workspaceFolder}/build/release/AppFramework"
+				"command": "${workspaceFolder}/build/release/QtAppStarter"
 			},
 			"osx": {
-				"command": "${workspaceFolder}/build/release/AppFramework.app/Contents/MacOS/AppFramework"
+				"command": "${workspaceFolder}/build/release/QtAppStarter.app/Contents/MacOS/QtAppStarter"
 			},
 			"dependsOn": "Build Release",
 			"presentation": {

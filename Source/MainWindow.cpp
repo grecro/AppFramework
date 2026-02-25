@@ -108,13 +108,13 @@ void MainWindow::setupActions()
 	auto* helpMenu = menuBar()->addMenu("&Help");
 	auto aboutCode = [this]()
 	{
-		QMessageBox::about(this, "AppFramework", "Copyright © 2025\nAll Rights Reserved");
+		QMessageBox::about(this, "QtAppStarter", "Copyright © 2025\nAll Rights Reserved");
 	};
 	auto aboutQtCode = [this]()
 	{
 		QMessageBox::aboutQt(this);
 	};
-	makeAction("About AppFramework", helpMenu, {}, aboutCode)->setMenuRole(QAction::AboutRole);
+	makeAction("About QtAppStarter", helpMenu, {}, aboutCode)->setMenuRole(QAction::AboutRole);
 	makeAction("About Qt", helpMenu, {}, aboutQtCode)->setMenuRole(QAction::AboutQtRole);
 }
 
@@ -158,7 +158,7 @@ void MainWindow::updateTitle()
 		title += "*";
 	}
 #ifndef Q_OS_MAC
-	title = "AppFramework - " + title;
+	title = "QtAppStarter - " + title;
 #endif
 	setWindowTitle(title);
 }
@@ -211,7 +211,7 @@ void MainWindow::menuFileOpen()
 		return;
 	}
 
-	QString filepath = FileDialog::open(this, "AppFramework Projects (*.afw);;All Files (*.*)");
+	QString filepath = FileDialog::open(this, "QtAppStarter Projects (*.app);;All Files (*.*)");
 	if (filepath.isEmpty())
 	{
 		return;
@@ -228,7 +228,7 @@ void MainWindow::menuFileSave()
 	QString filepath = currentFilepath;
 	if (filepath.isEmpty())
 	{
-		filepath = FileDialog::save(this, "AppFramework Projects (*.afw)", currentFilepath);
+		filepath = FileDialog::save(this, "QtAppStarter Projects (*.app)", currentFilepath);
 	}
 
 	if (filepath.isEmpty())
@@ -244,7 +244,7 @@ void MainWindow::menuFileSave()
 ////////////////////////////////////////////////////////////////////////////////
 void MainWindow::menuFileSaveAs()
 {
-	QString filepath = FileDialog::save(this, "AppFramework Projects (*.afw)", currentFilepath);
+	QString filepath = FileDialog::save(this, "QtAppStarter Projects (*.app)", currentFilepath);
 	if (filepath.isEmpty())
 	{
 		return;

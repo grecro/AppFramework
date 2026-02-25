@@ -50,9 +50,9 @@ namespace
 ////////////////////////////////////////////////////////////////////////////////
 int main(int argc, char* argv[])
 {
-	QCoreApplication::setOrganizationName("AppFrameworkOrg");
-	QCoreApplication::setOrganizationDomain("appframeworkorg.com");
-	QCoreApplication::setApplicationName("AppFramework");
+	QCoreApplication::setOrganizationName("QtAppStarterOrg");
+	QCoreApplication::setOrganizationDomain("qtappstarter.org");
+	QCoreApplication::setApplicationName("QtAppStarter");
 	QCoreApplication::setApplicationVersion("1.0.0");
 
 	qInstallMessageHandler(messageEater);

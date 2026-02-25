@@ -1,10 +1,10 @@
 ################################################################################
 cmake_minimum_required(VERSION 3.20)
 
-project(AppFramework
+project(QtAppStarter
     VERSION 1.0
     LANGUAGES C CXX
-    DESCRIPTION  "AppFramework"
+    DESCRIPTION  "QtAppStarter"
 )
 
 set(CMAKE_AUTOUIC ON)

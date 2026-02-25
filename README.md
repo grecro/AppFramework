@@ -1,6 +1,6 @@
-# AppFramework
+# QtAppStarter
 
-AppFramework is a practical starter repo for building a Qt desktop app in modern C++ with CMake.
+QtAppStarter is a practical starter repo for building a Qt desktop app in modern C++ with CMake.
 
 The goal is simple: you should be able to clone this, build it, and immediately have a solid base for a real application.
 
@@ -37,7 +37,7 @@ Logging goes through `spdlog`, with Qt message output bridged into a log widget.
 
 Tests are built as a separate executable target:
 
-- App target: `AppFramework`
+- App target: `QtAppStarter`
 - Test target: `Test` (compiled with `TEST_BUILD=1`)
 
 You can find doctest coverage directly alongside source files (for example in `Source/Benchmark.cpp`, `Source/NumberComboBox.cpp`, and `Source/Resource.cpp`).
@@ -70,9 +70,9 @@ cmake --build build/release -j
 
 #### Run
 
-- macOS: `./build/release/AppFramework.app/Contents/MacOS/AppFramework`
-- Linux: `./build/release/AppFramework`
-- Windows: `build/release/AppFramework.exe`
+- macOS: `./build/release/QtAppStarter.app/Contents/MacOS/QtAppStarter`
+- Linux: `./build/release/QtAppStarter`
+- Windows: `build/release/QtAppStarter.exe`
 
 #### Run Tests
 
