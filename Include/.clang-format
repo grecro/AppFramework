@@ -1,0 +1,10 @@
+﻿---
+BasedOnStyle: InheritParentConfig
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 2
+AlignEscapedNewlines: LeftWithLastLine
+AlignConsecutiveAssignments: AcrossEmptyLinesAndComments
+AlignConsecutiveBitFields: AcrossEmptyLinesAndComments
+AlignConsecutiveMacros: AcrossEmptyLinesAndComments
+AlignConsecutiveDeclarations: AcrossEmptyLinesAndComments

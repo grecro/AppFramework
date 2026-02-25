@@ -1,0 +1,127 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Release",
+			"type": "shell",
+			"command": "cmake -DCMAKE_BUILD_TYPE=Release -B build/release . && cmake --build build/release -j",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"presentation": {
+				"revealProblems": "onProblem"
+			}
+		},
+		{
+			"label": "Build Debug",
+			"type": "shell",
+			"command": "cmake -DCMAKE_BUILD_TYPE=Debug -B build/debug . && cmake --build build/debug -j",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"presentation": {
+				"revealProblems": "onProblem"
+			}
+		},
+		{
+			"label": "Build Test",
+			"type": "shell",
+			"command": "cmake -B build/test . && cmake --build build/test --target Test -j",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"group": {
+				"kind": "build",
+				"isDefault": false
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"presentation": {
+				"revealProblems": "onProblem"
+			}
+		},
+		{
+			"label": "Run Release",
+			"type": "shell",
+			"windows": {
+				"command": "${workspaceFolder}/build/release/AppFramework.exe"
+			},
+			"linux": {
+				"command": "${workspaceFolder}/build/release/AppFramework"
+			},
+			"osx": {
+				"command": "${workspaceFolder}/build/release/AppFramework.app/Contents/MacOS/AppFramework"
+			},
+			"dependsOn": "Build Release",
+			"presentation": {
+				"reveal": "always"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Test",
+			"type": "shell",
+			"command": "./build/test/Test",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"dependsOn": "Build Test",
+			"group": {
+				"kind": "test",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean",
+			"type": "shell",
+			"windows": {
+				"command": "if exist build rmdir /s /q build"
+			},
+			"linux": {
+				"command": "rm -rf build"
+			},
+			"osx": {
+				"command": "rm -rf build"
+			},
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Static Analysis",
+			"type": "shell",
+			"command": "cppcheck",
+			"args": [
+				"--template=gcc",
+				"--quiet",
+				"--enable=all",
+				"--check-level=exhaustive",
+				"--suppress=missingIncludeSystem",
+				"--suppress=missingInclude",
+				"--suppress=useStlAlgorithm",
+				"--suppress=checkersReport",
+				"Include/",
+				"Source/"
+			],
+			"dependsOn": "Build Release",
+			"problemMatcher": []
+		}
+	]
+}

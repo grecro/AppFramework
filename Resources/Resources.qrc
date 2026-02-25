@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+		<file>icons/paragraph.svg</file>
+		<file>style.css</file>
+		<file>icons/text-b-bold.svg</file>
+		<file>icons/text-h-one.svg</file>
+		<file>icons/text-h-two.svg</file>
+		<file>icons/text-h-three.svg</file>
+		<file>icons/text-italic.svg</file>
+		<file>icons/text-strikethrough.svg</file>
+		<file>icons/text-underline.svg</file>
+		<file>icons/text-superscript.svg</file>
+    </qresource>
+</RCC>

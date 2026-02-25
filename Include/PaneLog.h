@@ -1,0 +1,19 @@
+////////////////////////////////////////////////////////////////////////////////
+#pragma once
+#include "Stable.h"
+
+////////////////////////////////////////////////////////////////////////////////
+class PaneLog : public QPlainTextEdit
+{
+	Q_OBJECT
+	SINGLETON(PaneLog)
+
+public:
+	PaneLog();
+
+private:
+	void showForError();
+
+signals:
+	void visibilityChanged(bool visible);
+};

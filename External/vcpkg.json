@@ -1,0 +1,13 @@
+{
+	"dependencies": [
+		"doctest",
+		"spdlog",
+		"sassc",
+		"qtsvg",
+		{
+	  		"name": "qtbase",
+	  		"default-features": false,
+	  		"features": ["gui", "widgets", "network", "png", "openssl"]
+		}
+	]
+}

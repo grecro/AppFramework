@@ -1,0 +1,77 @@
+InlayHints:
+    Enabled: Yes
+    ParameterNames: No
+    DeducedTypes: Yes
+CompileFlags:
+    CompilationDatabase: build/release/
+    Add:
+        - -Wall
+        - -Wextra
+        - -Wshadow
+        - -Wconversion
+        - -Wunused-variable
+        - -Wunused-but-set-variable
+Diagnostics:
+    Includes:
+        IgnoreHeader: Stable.h
+    ClangTidy:
+        Add:
+            - bugprone-*
+            - clang-analyzer-*
+            - concurrency-*
+            - cppcoreguidelines-*
+            - misc-*
+            - modernize-*
+            - performance-*
+            - readability-*
+        Remove:
+            - bugprone-branch-clone
+            - bugprone-easily-swappable-parameters
+            - bugprone-macro-parentheses
+            - cppcoreguidelines-avoid-magic-numbers
+            - cppcoreguidelines-macro-usage
+            - cppcoreguidelines-owning-memory
+            - cppcoreguidelines-prefer-member-initializer
+            - cppcoreguidelines-pro-type-const-cast
+            - cppcoreguidelines-pro-type-static-cast-downcast
+            - cppcoreguidelines-special-member-functions
+            - misc-non-private-member-variables-in-classes
+            - misc-no-recursion
+            - modernize-pass-by-value
+            - modernize-use-designated-initializers
+            - modernize-use-nodiscard
+            - modernize-use-trailing-return-type
+            - performance-enum-size
+            - readability-convert-member-functions-to-static
+            - readability-function-cognitive-complexity
+            - readability-magic-numbers
+            - readability-named-parameter
+            - readability-redundant-access-specifiers
+            - readability-uppercase-literal-suffix
+
+        CheckOptions:
+            readability-identifier-naming.VariableCase: camelBack
+            readability-identifier-naming.ParameterCase: camelBack
+            readability-identifier-naming.FunctionCase: camelBack
+            readability-identifier-naming.MemberCase: camelBack
+
+            readability-identifier-naming.GlobalConstantCase: CamelCase
+            readability-identifier-naming.GlobalConstantPrefix: k
+            readability-identifier-naming.StaticConstantCase: CamelCase
+            readability-identifier-naming.StaticConstantPrefix: k
+
+            readability-identifier-naming.ClassCase: CamelCase
+            readability-identifier-naming.StructCase: CamelCase
+            readability-identifier-naming.EnumCase: CamelCase
+            readability-identifier-naming.UnionCase: CamelCase
+            readability-identifier-naming.TypedefCase: CamelCase
+            readability-identifier-naming.NamespaceCase: CamelCase
+            readability-identifier-naming.NamespaceIgnoredRegexp: '^(detail|v[0-9]+)$'
+
+            readability-identifier-length.IgnoredVariableNames: '^(ui|id|ok|ai|ch|x|y|z|i|j|k|it|in)$'
+            readability-identifier-length.IgnoredParameterNames: '^(ui|id|ok|ai|ch|x|y|z|i|j|k|it|in)$'
+---
+If:
+    PathMatch: .*/Stable\.h
+Diagnostics:
+    UnusedIncludes: None
